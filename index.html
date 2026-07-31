@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║         BEGINNER HTML STARTER TEMPLATE                       ║
+  ║         by ANICADE Tech — anicadetech.xyz                    ║
+  ║                                                              ║
+  ║  Every single line below has a comment explaining it.        ║
+  ║  Read top-to-bottom. Build on top of this.                   ║
+  ╚══════════════════════════════════════════════════════════════╝
+
+  HOW TO USE THIS FILE:
+  1. Open it in VS Code (or any text editor)
+  2. Read every comment (the grey text between <!-- and -->)
+  3. Change the content and see what happens in the browser
+  4. Delete the comments when you're confident — they're just teaching aids
+-->
+
+<!-- ── STEP 1: DOCTYPE ──────────────────────────────────────────────
+  This line MUST be the very first thing in every HTML file.
+  It tells the browser: "This is an HTML5 document."
+  HTML5 is the current standard. Without this, the browser
+  enters "quirks mode" and renders things inconsistently.
+  You never change this line. Just always have it. -->
+
+<html lang="en">
+<!-- ── STEP 2: THE HTML ELEMENT ────────────────────────────────────
+  <html> is the ROOT (container) of the entire document.
+  EVERYTHING else goes inside it.
+  lang="en" tells the browser (and Google) the page is in English.
+  Use lang="fr" for French, lang="sw" for Swahili, etc.
+  Closing tag </html> is the very LAST line of the file. -->
+
+
+  <head>
+  <!-- ── STEP 3: THE HEAD ──────────────────────────────────────────
+    The <head> section is INVISIBLE — users never see it directly.
+    It holds information ABOUT the page:
+      - The page title (shown in the browser tab)
+      - Links to your CSS (styling) files
+      - Meta tags that describe the page to Google
+      - The character encoding (so text displays correctly)
+    Think of it as the "settings" panel for your web page. -->
+
+
+    <!-- CHARACTER ENCODING ─────────────────────────────────────────
+      This tells the browser HOW to read the text in this file.
+      UTF-8 supports every language, emoji, and symbol on Earth.
+      Always put this as the FIRST tag inside <head>.
+      Without it, characters like é, ñ, ©, ₿ may show as garbage. -->
+    <meta charset="UTF-8">
+
+
+    <!-- VIEWPORT (Mobile Responsiveness) ───────────────────────────
+      Without this, phones display the full desktop site shrunk
+      to the size of a postage stamp — unreadable.
+
+      width=device-width  → make the page width = the phone screen width
+      initial-scale=1.0   → don't zoom in or out on load
+
+      Add this to EVERY page. It makes your site mobile-friendly. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <!-- SEO DESCRIPTION ────────────────────────────────────────────
+      This is the short paragraph shown under your page title
+      in Google search results.
+      Keep it between 50–160 characters.
+      It does NOT affect ranking directly, but affects click-through. -->
+    <meta name="description" content="A beginner-friendly HTML starter template with comments on every line. Learn HTML structure from scratch with ANICADE Tech.">
+
+
+    <!-- AUTHOR ─────────────────────────────────────────────────────
+      Optional tag. Names the creator of the page.
+      Useful for team projects and documentation. -->
+    <meta name="author" content="ANICADE Tech">
+
+
+    <!-- PAGE TITLE ─────────────────────────────────────────────────
+      This text appears in:
+        ✅ The browser tab
+        ✅ Google search results (as the blue clickable headline)
+        ✅ Bookmarks / favourites
+      Make it unique and descriptive. 50–60 characters is ideal. -->
+    <title>My First Web Page | ANICADE Tech</title>
+
+
+    <!-- FAVICON ────────────────────────────────────────────────────
+      The small icon shown in the browser tab next to the title.
+      Replace "favicon.png" with your own icon file.
+      Standard sizes: 32×32px or 16×16px.
+      Tip: use https://favicon.io to generate one. -->
+    <link rel="icon" type="image/png" href="favicon.png">
+
+
+    <!-- CSS STYLESHEET LINK ────────────────────────────────────────
+      This connects an external CSS file to your HTML page.
+      rel="stylesheet" = it's a stylesheet (CSS)
+      href="styles.css" = path to the CSS file
+
+      Separating CSS into its own file is best practice.
+      For a quick single-page project, you can instead write CSS
+      inside a <style> tag here in the <head>.
+
+      RELATIVE PATHS:
+        "styles.css"           → same folder as this HTML file
+        "css/styles.css"       → inside a folder called "css"
+        "../styles.css"        → one folder up from this file -->
+    <link rel="stylesheet" href="styles.css">
+
+
+    <!-- INTERNAL CSS (Optional — remove once you have styles.css) ──
+      You can write CSS directly here if you don't have an external
+      file yet. Delete this <style> block once you link a real CSS file. -->
+    <style>
+      /* ── What is CSS? ──────────────────────────────────────────
+         CSS = Cascading Style Sheets
+         It controls HOW your HTML LOOKS — colours, fonts, spacing,
+         layout, animations. HTML is the structure; CSS is the paint.
+
+         Syntax:
+           selector { property: value; }
+           ↑ WHO     ↑ WHAT      ↑ HOW MUCH
+      */
+
+      /* Apply to EVERYTHING — a clean starting point */
+      * {
+        margin: 0;              /* Remove default spacing around elements */
+        padding: 0;             /* Remove default inner spacing */
+        box-sizing: border-box; /* Width includes padding (predictable sizing) */
+      }
+
+      /* Base page styles */
+      body {
+        font-family: 'Segoe UI', Arial, sans-serif; /* Font for all text */
+        font-size: 16px;         /* Base text size (1rem = 16px) */
+        line-height: 1.6;        /* Space between lines of text */
+        background-color: #f9f9f9;
+        color: #222;
+      }
+
+      /* Constrain content width and centre it */
+      .container {
+        max-width: 900px;        /* Never wider than 900px */
+        margin: 0 auto;          /* auto left+right margin = centred */
+        padding: 0 20px;         /* 20px breathing room on small screens */
+      }
+
+      /* ── HEADER ─────────────────────────────────────────────── */
+      header {
+        background-color: #0B1C2D;
+        color: white;
+        padding: 16px 0;
+      }
+
+      header .container {
+        display: flex;            /* Put children side by side */
+        justify-content: space-between; /* Push logo left, nav right */
+        align-items: center;      /* Vertically centre them */
+      }
+
+      header h1 {
+        font-size: 1.4rem;
+        color: #00BFFF;
+      }
+
+      /* ── NAVIGATION ─────────────────────────────────────────── */
+      nav a {
+        color: #ccc;
+        text-decoration: none;    /* Remove underline from links */
+        margin-left: 20px;
+        font-size: 0.95rem;
+        transition: color 0.2s;   /* Smooth colour change on hover */
+      }
+      nav a:hover { color: #00BFFF; }
+
+      /* ── MAIN CONTENT ───────────────────────────────────────── */
+      main {
+        padding: 40px 0;
+      }
+
+      section {
+        background: white;
+        border-radius: 8px;
+        padding: 30px;
+        margin-bottom: 24px;
+        border: 1px solid #e0e0e0;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+        color: #0B1C2D;
+      }
+
+      h3 { font-size: 1.2rem; margin: 16px 0 8px; color: #185FA5; }
+
+      p { margin-bottom: 12px; }
+
+      a { color: #185FA5; }
+      a:hover { color: #00BFFF; }
+
+      /* ── UTILITY CLASSES ─────────────────────────────────────
+         Reusable single-purpose classes you apply directly in HTML.
+         Example: <p class="note">...</p> */
+      .note {
+        background: #e8f4fd;
+        border-left: 3px solid #00BFFF;
+        padding: 10px 14px;
+        border-radius: 4px;
+        font-size: 0.9rem;
+        margin: 12px 0;
+      }
+      .highlight { background: #fff3cd; padding: 2px 6px; border-radius: 3px; }
+      .success   { color: green; font-weight: bold; }
+      .danger    { color: #c0392b; font-weight: bold; }
+
+      /* ── TABLE STYLES ────────────────────────────────────────*/
+      table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 16px 0; }
+      th { background: #0B1C2D; color: #00BFFF; padding: 10px 14px; text-align: left; font-size: 0.8rem; letter-spacing: 0.06em; }
+      td { padding: 9px 14px; border-bottom: 1px solid #e0e0e0; }
+      tr:nth-child(even) td { background: #f4f8fc; } /* Zebra striping */
+
+      code {
+        font-family: 'Courier New', monospace;
+        background: #f0f0f0;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-size: 0.87em;
+        color: #c0392b;
+      }
+
+      pre {
+        background: #1a1a2e;
+        color: #a8d8f0;
+        border-radius: 6px;
+        padding: 18px;
+        overflow-x: auto;
+        font-family: 'Courier New', monospace;
+        font-size: 0.88rem;
+        line-height: 1.7;
+        margin: 12px 0;
+      }
+      pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+      /* ── FOOTER ──────────────────────────────────────────────*/
+      footer {
+        background: #0B1C2D;
+        color: #7A9BB8;
+        text-align: center;
+        padding: 24px 0;
+        font-size: 0.85rem;
+        margin-top: 40px;
+      }
+      footer a { color: #00BFFF; text-decoration: none; }
+
+      /* ── RESPONSIVE: MOBILE ADJUSTMENTS ─────────────────────
+         @media rules apply styles ONLY when a condition is true.
+         "max-width: 600px" = phones and small tablets */
+      @media (max-width: 600px) {
+        header .container { flex-direction: column; gap: 12px; }
+        nav a { margin: 0 8px; }
+        section { padding: 20px; }
+      }
+    </style>
+
+  </head>
+  <!-- End of <head>. Everything above is invisible to visitors. -->
+
+
+  <body>
+  <!-- ── STEP 4: THE BODY ──────────────────────────────────────────
+    The <body> holds EVERYTHING that appears on screen.
+    This is where you put all your real content:
+    text, images, buttons, forms, videos — all of it goes here.
+    Closing tag </body> goes just before </html>. -->
+
+
+    <!-- ════════════════════════════════════════════════
+         HEADER — Top of the page (logo + navigation)
+         ════════════════════════════════════════════════
+         <header> is a SEMANTIC element. It tells the browser,
+         search engines, and screen readers:
+         "This is the header of the page."
+         It usually contains the site name/logo and the nav menu. -->
+    <header>
+      <div class="container">
+        <!-- h1 = the most important heading on the page.
+             Use ONLY ONE <h1> per page. It's your main page title.
+             Think of headings like an outline: h1 → h2 → h3 (never skip levels). -->
+        <h1>ANICADE<span style="color:#C6A85C;">.</span></h1>
+
+        <!-- <nav> = Navigation element. Holds links to other pages.
+             Use <nav> ONLY for major navigation blocks (main menu, breadcrumbs).
+             aria-label names this nav for screen readers (in case there are multiple navs). -->
+        <nav aria-label="Main navigation">
+          <!-- <a href="..."> = Anchor tag = a LINK
+               href = "hypertext reference" = WHERE the link goes
+               href="#" = goes nowhere (placeholder)
+               href="about.html" = goes to a file called about.html
+               href="https://google.com" = goes to an external site -->
+          <a href="#">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="#contact">Contact</a>
+          <!-- href="#contact" = scrolls down to the element with id="contact" on this page -->
+        </nav>
+      </div>
+    </header>
+
+
+    <!-- ════════════════════════════════════════════════
+         MAIN — The unique content of this page
+         ════════════════════════════════════════════════
+         <main> wraps the PRIMARY content of the page.
+         There must be EXACTLY ONE <main> per page.
+         It does NOT include the header, nav, or footer —
+         those repeat on every page. <main> is what's unique here. -->
+    <main>
+      <div class="container">
+
+
+        <!-- ── SECTION 1: WELCOME ─────────────────────────────────
+             <section> groups RELATED content under a common theme.
+             Always include a heading inside a <section>. -->
+        <section>
+          <h2>Welcome to HTML</h2>
+
+          <!-- <p> = Paragraph. The most common element for body text.
+               Each new <p> tag starts a new paragraph with space above/below. -->
+          <p>
+            HTML stands for <strong>HyperText Markup Language</strong>.
+            It is the standard language for creating web pages.
+            Every website you've ever visited was built with HTML at its core.
+          </p>
+          <!-- <strong> = important text → displayed bold.
+               Use for MEANING (this is important!), not just visual styling. -->
+
+          <p>
+            HTML uses <em>tags</em> to define elements on the page.
+            Tags are written in angle brackets: <code>&lt;tagname&gt;</code>.
+            Most tags have an opening tag and a closing tag (with a slash).
+          </p>
+          <!-- <em> = emphasis → displayed italic. Use for stress emphasis in meaning.
+               <code> = inline code → monospace font, good for showing code in text. -->
+
+          <!-- .note is a CSS class we defined above. Classes add styling. -->
+          <div class="note">
+            💡 <strong>Remember:</strong> HTML is the STRUCTURE of a page.
+            CSS makes it look good. JavaScript makes it interactive.
+          </div>
+        </section>
+
+
+        <!-- ── SECTION 2: HTML KEYWORDS GLOSSARY ────────────────── -->
+        <section>
+          <h2>HTML Keywords &amp; Definitions</h2>
+          <!-- &amp; is the HTML entity for & (ampersand).
+               Special characters must be "escaped" in HTML:
+               &amp; = &    &lt; = <    &gt; = >    &copy; = ©    &nbsp; = non-breaking space -->
+
+          <p class="note">
+            These are the words and concepts every HTML developer must know.
+            Hover over the table rows to highlight them.
+          </p>
+
+          <!-- ── KEYWORD TABLE ───────────────────────────────────── -->
+          <table>
+            <thead>
+              <!-- <thead> = Table Header section. Contains the column titles.
+                   Repeated on each page when printing. -->
+              <tr>
+                <!-- <tr> = Table Row -->
+                <th scope="col">Term / Tag</th>
+                <!-- <th scope="col"> = Table Header cell. scope="col" links it to the column for screen readers. -->
+                <th scope="col">Category</th>
+                <th scope="col">Definition</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <!-- <tbody> = Table Body. Contains the data rows. -->
+
+              <!-- ── CORE STRUCTURE ── -->
+              <tr>
+                <td><code>&lt;!DOCTYPE html&gt;</code></td>
+                <td>Declaration</td>
+                <td>Not a tag — a declaration that tells browsers this is an HTML5 document. Must be the very first line. Without it, browsers use "quirks mode" and render unpredictably.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;html&gt;</code></td>
+                <td>Root Element</td>
+                <td>The root (outermost) container of the entire document. Every other element lives inside it. The <code>lang</code> attribute declares the page language for accessibility and SEO.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;head&gt;</code></td>
+                <td>Metadata Container</td>
+                <td>Invisible section that holds meta-information about the document: title, charset, CSS links, SEO tags. Nothing inside <code>&lt;head&gt;</code> renders directly on the page.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;body&gt;</code></td>
+                <td>Content Container</td>
+                <td>Everything users see and interact with goes here. Text, images, buttons, forms, videos — all visible content lives inside <code>&lt;body&gt;</code>.</td>
+              </tr>
+
+              <!-- ── META & HEAD TAGS ── -->
+              <tr>
+                <td><code>&lt;title&gt;</code></td>
+                <td>Metadata</td>
+                <td>Sets the text shown in the browser tab, bookmarks, and Google search result headlines. Each page should have a unique, descriptive title (50–60 characters).</td>
+              </tr>
+              <tr>
+                <td><code>&lt;meta charset="UTF-8"&gt;</code></td>
+                <td>Metadata</td>
+                <td>Declares the character encoding. UTF-8 supports every language, emoji, and symbol on Earth. Prevents garbled characters like Ã© instead of é.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;meta name="viewport"&gt;</code></td>
+                <td>Metadata</td>
+                <td>Controls how the page scales on mobile screens. <code>width=device-width, initial-scale=1.0</code> makes the page responsive — essential for all modern sites.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;meta name="description"&gt;</code></td>
+                <td>SEO / Metadata</td>
+                <td>A summary of the page shown under the title in Google results. Doesn't affect ranking directly but boosts click-through rate. Keep under 160 characters.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;link&gt;</code></td>
+                <td>Resource Link</td>
+                <td>Connects external resources to the HTML file. Most commonly used to link CSS stylesheets (<code>rel="stylesheet"</code>). Also used for favicons and web fonts.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;style&gt;</code></td>
+                <td>Embedded CSS</td>
+                <td>Lets you write CSS directly inside the HTML file. Good for single-page projects or critical styles. For larger projects, prefer an external <code>.css</code> file.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;script&gt;</code></td>
+                <td>JavaScript</td>
+                <td>Embeds or links JavaScript. Place at the bottom of <code>&lt;body&gt;</code> so HTML loads first. Use <code>defer</code> attribute when placing in <code>&lt;head&gt;</code> to avoid blocking rendering.</td>
+              </tr>
+
+              <!-- ── SEMANTIC LAYOUT ── -->
+              <tr>
+                <td><code>&lt;header&gt;</code></td>
+                <td>Semantic Layout</td>
+                <td>Represents the top section of the page or a section within the page. Typically holds the logo, site name, and primary navigation. Only one page-level <code>&lt;header&gt;</code> recommended.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;nav&gt;</code></td>
+                <td>Semantic Layout</td>
+                <td>Marks a block of navigation links. Use only for major navigation (main menu, breadcrumbs, pagination). Helps screen readers jump directly to the navigation.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;main&gt;</code></td>
+                <td>Semantic Layout</td>
+                <td>Wraps the primary, unique content of the page. There must be exactly ONE <code>&lt;main&gt;</code> per page. Excludes headers, footers, and sidebars that repeat on every page.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;section&gt;</code></td>
+                <td>Semantic Layout</td>
+                <td>Groups thematically related content. Should always have its own heading. Use when content belongs together logically (e.g., a "Services" section, a "Contact" section).</td>
+              </tr>
+              <tr>
+                <td><code>&lt;article&gt;</code></td>
+                <td>Semantic Layout</td>
+                <td>Self-contained, independently distributable content. Examples: a blog post, a product card, a news item, a comment. Could be shared via RSS and make sense on its own.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;aside&gt;</code></td>
+                <td>Semantic Layout</td>
+                <td>Content that is tangentially related to the surrounding content. Examples: sidebars, pull quotes, related links, advertisements. Makes sense even if removed from the main flow.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;footer&gt;</code></td>
+                <td>Semantic Layout</td>
+                <td>Represents the bottom section of the page or section. Usually contains copyright info, secondary navigation, contact details, and legal links.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;div&gt;</code></td>
+                <td>Generic Block</td>
+                <td>A generic block-level container with NO semantic meaning. Use only when no semantic element fits. The workhorse of CSS layout — wrap things in divs to style groups of elements.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;span&gt;</code></td>
+                <td>Generic Inline</td>
+                <td>A generic inline container with no semantic meaning. Use to style a word or phrase within text without adding extra block-level spacing. The inline equivalent of <code>&lt;div&gt;</code>.</td>
+              </tr>
+
+              <!-- ── HEADINGS ── -->
+              <tr>
+                <td><code>&lt;h1&gt;</code> – <code>&lt;h6&gt;</code></td>
+                <td>Headings</td>
+                <td>Six levels of headings in descending importance. <code>h1</code> is the page title (use only ONE per page). Headings must not skip levels — always go h1 → h2 → h3. Search engines and screen readers rely on heading order.</td>
+              </tr>
+
+              <!-- ── TEXT CONTENT ── -->
+              <tr>
+                <td><code>&lt;p&gt;</code></td>
+                <td>Text Content</td>
+                <td>Defines a paragraph of text. Browsers add top and bottom margin between paragraphs automatically. The most common element for body copy.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;strong&gt;</code></td>
+                <td>Text Formatting</td>
+                <td>Marks text as important. Rendered bold by browsers. Has SEMANTIC meaning — use it when content is genuinely important, not just to make text bold (use CSS for that).</td>
+              </tr>
+              <tr>
+                <td><code>&lt;em&gt;</code></td>
+                <td>Text Formatting</td>
+                <td>Marks text with stress emphasis. Rendered italic by browsers. Has SEMANTIC meaning — use when you'd stress the word when reading aloud.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;br&gt;</code></td>
+                <td>Text / Void</td>
+                <td>Inserts a line break within text. A void/self-closing element (no closing tag). Use sparingly — only when a manual break has meaning (addresses, poetry). Never use for spacing; use CSS margin instead.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;hr&gt;</code></td>
+                <td>Thematic Break / Void</td>
+                <td>A thematic break — a topic change. Renders as a horizontal line. Void element (no closing tag). Use when the topic shifts, not just for decoration.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;blockquote&gt;</code></td>
+                <td>Text Content</td>
+                <td>An extended quotation from another source. The <code>cite</code> attribute holds the URL of the source. Use <code>&lt;cite&gt;</code> inside to name the author or work.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;code&gt;</code></td>
+                <td>Technical Text</td>
+                <td>Marks inline computer code. Rendered in a monospace font. For multi-line code blocks, wrap <code>&lt;code&gt;</code> inside <code>&lt;pre&gt;</code> (preformatted text).</td>
+              </tr>
+              <tr>
+                <td><code>&lt;pre&gt;</code></td>
+                <td>Technical Text</td>
+                <td>Preformatted text — preserves whitespace, tabs, and line breaks exactly as written. Ideal for multi-line code blocks. Use <code>&lt;pre&gt;&lt;code&gt;</code> together for code.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;abbr&gt;</code></td>
+                <td>Text Semantics</td>
+                <td>Marks an abbreviation or acronym. The <code>title</code> attribute holds the full form — shown as a tooltip on hover. Example: <code>&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;</code>.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;time&gt;</code></td>
+                <td>Text Semantics</td>
+                <td>Represents a date or time in a machine-readable format. The <code>datetime</code> attribute holds the ISO format. Helps search engines and calendar apps understand dates.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;mark&gt;</code></td>
+                <td>Text Formatting</td>
+                <td>Highlights text for reference purposes — like a yellow highlighter. Use when text is relevant to a search term or currently important context.</td>
+              </tr>
+
+              <!-- ── LINKS & IMAGES ── -->
+              <tr>
+                <td><code>&lt;a&gt;</code></td>
+                <td>Link / Anchor</td>
+                <td>Creates a hyperlink. <code>href</code> is the destination URL. Use <code>target="_blank" rel="noopener noreferrer"</code> for external links (opens in new tab safely). Use <code>href="#id"</code> to link to a section on the same page.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;img&gt;</code></td>
+                <td>Media / Void</td>
+                <td>Embeds an image. A void element (no closing tag). <code>src</code> = image path, <code>alt</code> = alternative text for screen readers and broken images (NEVER omit it). <code>width</code>/<code>height</code> prevent layout shift.</td>
+              </tr>
+
+              <!-- ── LISTS ── -->
+              <tr>
+                <td><code>&lt;ul&gt;</code></td>
+                <td>List</td>
+                <td>Unordered list — bullet points. Items have no specific order. Each item is an <code>&lt;li&gt;</code> (list item). Use for navigation menus, feature lists, any collection without ranking.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;ol&gt;</code></td>
+                <td>List</td>
+                <td>Ordered list — numbered items. Items have a specific sequence. Use for steps, instructions, rankings, any list where order matters.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;li&gt;</code></td>
+                <td>List</td>
+                <td>List Item — used inside both <code>&lt;ul&gt;</code> and <code>&lt;ol&gt;</code>. Each piece of content in a list gets its own <code>&lt;li&gt;</code>. Lists can be nested by placing a new <code>&lt;ul&gt;</code>/<code>&lt;ol&gt;</code> inside an <code>&lt;li&gt;</code>.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code></td>
+                <td>List</td>
+                <td>Description List: <code>&lt;dl&gt;</code> = the list, <code>&lt;dt&gt;</code> = term/word, <code>&lt;dd&gt;</code> = description/definition. Use for glossaries, metadata pairs, FAQ-style content.</td>
+              </tr>
+
+              <!-- ── FORMS ── -->
+              <tr>
+                <td><code>&lt;form&gt;</code></td>
+                <td>Form</td>
+                <td>Wraps a set of form controls. <code>action</code> = URL where data is sent, <code>method</code> = "get" (visible in URL) or "post" (hidden, for sensitive data). Forms are how users send data to servers.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;input&gt;</code></td>
+                <td>Form / Void</td>
+                <td>The most versatile form control. A void element. Its <code>type</code> attribute changes its behaviour completely: text, email, password, number, checkbox, radio, file, date, color, range, hidden, submit, reset.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;label&gt;</code></td>
+                <td>Form</td>
+                <td>Associates a text label with a form control. Link it using <code>for="input-id"</code>. When the label is clicked, the linked input gets focus. REQUIRED for accessibility — never omit labels from forms.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;textarea&gt;</code></td>
+                <td>Form</td>
+                <td>Multi-line text input. Unlike <code>&lt;input&gt;</code>, it has an opening and closing tag. <code>rows</code> and <code>cols</code> set its visible size. Use for messages, comments, long text.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;select&gt;</code> &amp; <code>&lt;option&gt;</code></td>
+                <td>Form</td>
+                <td>Creates a dropdown menu. <code>&lt;select&gt;</code> wraps the options; <code>&lt;option&gt;</code> defines each choice. Use <code>&lt;optgroup&gt;</code> to group related options.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;button&gt;</code></td>
+                <td>Form / Interactive</td>
+                <td>A clickable button. <code>type="submit"</code> submits a form, <code>type="reset"</code> clears form fields, <code>type="button"</code> does nothing by default (attach JavaScript). Prefer <code>&lt;button&gt;</code> over <code>&lt;input type="submit"&gt;</code>.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;fieldset&gt;</code> &amp; <code>&lt;legend&gt;</code></td>
+                <td>Form</td>
+                <td><code>&lt;fieldset&gt;</code> groups related form controls. <code>&lt;legend&gt;</code> provides a visible title for the group. Required for checkbox and radio button groups — essential for accessibility.</td>
+              </tr>
+
+              <!-- ── TABLES ── -->
+              <tr>
+                <td><code>&lt;table&gt;</code></td>
+                <td>Table</td>
+                <td>Defines a data table. Use ONLY for tabular data (rows and columns of related information). Never use tables for page layout — use CSS Flexbox or Grid instead.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code></td>
+                <td>Table</td>
+                <td>Structural table sections: header rows, body data rows, and footer rows (totals, notes). Using these helps browsers, screen readers, and print stylesheets handle tables correctly.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></td>
+                <td>Table</td>
+                <td><code>&lt;tr&gt;</code> = table row, <code>&lt;th&gt;</code> = header cell (bold, with <code>scope</code> attribute), <code>&lt;td&gt;</code> = data cell. Use <code>colspan</code> and <code>rowspan</code> to merge cells.</td>
+              </tr>
+
+              <!-- ── MEDIA ── -->
+              <tr>
+                <td><code>&lt;video&gt;</code></td>
+                <td>Media</td>
+                <td>Embeds a video player. Key attributes: <code>controls</code> (show play/pause), <code>autoplay</code>, <code>loop</code>, <code>muted</code>, <code>poster</code> (thumbnail image). Use <code>&lt;source&gt;</code> inside for multiple formats. Always include <code>&lt;track&gt;</code> for captions.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;audio&gt;</code></td>
+                <td>Media</td>
+                <td>Embeds an audio player. Same key attributes as <code>&lt;video&gt;</code>. Use multiple <code>&lt;source&gt;</code> elements for browser compatibility (MP3 and OGG).</td>
+              </tr>
+              <tr>
+                <td><code>&lt;iframe&gt;</code></td>
+                <td>Media / Embed</td>
+                <td>Embeds another web page inside your page. Used for YouTube videos, Google Maps, Figma, PDFs. Always include a <code>title</code> attribute for accessibility. Add <code>sandbox</code> attribute to restrict what the embedded page can do.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;figure&gt;</code> &amp; <code>&lt;figcaption&gt;</code></td>
+                <td>Content Grouping</td>
+                <td><code>&lt;figure&gt;</code> wraps self-contained media (images, diagrams, code blocks). <code>&lt;figcaption&gt;</code> provides a semantically linked caption. Better than a plain <code>&lt;p&gt;</code> below an image.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;svg&gt;</code></td>
+                <td>Media / Vector</td>
+                <td>Scalable Vector Graphics — XML-based vector images embedded directly in HTML. Unlike <code>&lt;img&gt;</code>, inline SVG can be styled with CSS and animated. Perfect for icons, logos, and illustrations that must look sharp at any size.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;canvas&gt;</code></td>
+                <td>Media / Drawing</td>
+                <td>A drawing surface controlled entirely by JavaScript. Used for games, data visualisations, image processing. Requires JS to draw anything — blank by default.</td>
+              </tr>
+
+              <!-- ── INTERACTIVE ── -->
+              <tr>
+                <td><code>&lt;details&gt;</code> &amp; <code>&lt;summary&gt;</code></td>
+                <td>Interactive</td>
+                <td>Native HTML accordion/disclosure widget — no JavaScript needed. <code>&lt;summary&gt;</code> is the clickable heading. Everything else inside <code>&lt;details&gt;</code> is hidden until clicked. Add <code>open</code> attribute to expand by default.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;dialog&gt;</code></td>
+                <td>Interactive</td>
+                <td>A native modal dialog box. Opened with JavaScript: <code>dialog.showModal()</code> (true modal, traps focus) or <code>dialog.show()</code> (non-modal). No third-party library needed.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;progress&gt;</code></td>
+                <td>Interactive</td>
+                <td>Shows task completion progress. <code>value</code> = current progress, <code>max</code> = total. Without <code>value</code>, shows an indeterminate animation (like a loading bar).</td>
+              </tr>
+              <tr>
+                <td><code>&lt;meter&gt;</code></td>
+                <td>Interactive</td>
+                <td>Shows a scalar measurement within a known range (e.g., disk usage, temperature). Different from <code>&lt;progress&gt;</code> — use <code>low</code>, <code>high</code>, <code>optimum</code> attributes to indicate good/bad zones.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+
+        <!-- ── SECTION 3: ATTRIBUTES GLOSSARY ────────────────────── -->
+        <section>
+          <h2>HTML Attributes — What They Mean</h2>
+          <p>Attributes go inside the opening tag and provide extra information about an element. Format: <code>attribute="value"</code></p>
+
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Attribute</th>
+                <th scope="col">Used On</th>
+                <th scope="col">What It Does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>id</code></td><td>Any element</td><td>Unique identifier for one specific element on the page. Used for anchor links (<code>href="#id"</code>), JavaScript targeting, and CSS styling. Each ID must be UNIQUE — only one per page.</td></tr>
+              <tr><td><code>class</code></td><td>Any element</td><td>Adds one or more reusable style labels to an element. Multiple elements can share the same class. CSS targets classes with a dot: <code>.classname { }</code>. Elements can have multiple classes: <code>class="card featured"</code>.</td></tr>
+              <tr><td><code>href</code></td><td><code>&lt;a&gt;, &lt;link&gt;</code></td><td>Hypertext Reference — the destination URL. On <code>&lt;a&gt;</code>: where the link goes. On <code>&lt;link&gt;</code>: path to the CSS file. Can be absolute (https://...) or relative (../page.html).</td></tr>
+              <tr><td><code>src</code></td><td><code>&lt;img&gt;, &lt;script&gt;, &lt;video&gt;, &lt;audio&gt;</code></td><td>Source — the path to the file to be loaded (image, script, video, etc.).</td></tr>
+              <tr><td><code>alt</code></td><td><code>&lt;img&gt;</code></td><td>Alternative Text — describes the image for screen readers and when the image fails to load. NEVER omit. Use <code>alt=""</code> (empty) for purely decorative images.</td></tr>
+              <tr><td><code>type</code></td><td><code>&lt;input&gt;, &lt;button&gt;, &lt;link&gt;, &lt;script&gt;</code></td><td>Specifies the type/kind of the element. On <code>&lt;input&gt;</code>, changes its entire behaviour: text, email, password, checkbox, radio, file, date, color, range, submit, reset, hidden, number, tel, url, search.</td></tr>
+              <tr><td><code>name</code></td><td><code>&lt;input&gt;, &lt;select&gt;, &lt;textarea&gt;</code></td><td>The key sent to the server when a form is submitted. Example: <code>name="email"</code> → server receives <code>email=user@example.com</code>.</td></tr>
+              <tr><td><code>value</code></td><td>Form elements</td><td>The initial/current value of a form control. On checkboxes/radios: what gets submitted when checked. On buttons: the button label text (for <code>&lt;input type="submit"&gt;</code>).</td></tr>
+              <tr><td><code>placeholder</code></td><td><code>&lt;input&gt;, &lt;textarea&gt;</code></td><td>Hint text shown inside the input when it's empty. Disappears as soon as the user starts typing. NOT a substitute for <code>&lt;label&gt;</code>.</td></tr>
+              <tr><td><code>required</code></td><td>Form elements</td><td>Boolean attribute — if present, the form cannot be submitted until this field has a value. The browser shows a validation message automatically.</td></tr>
+              <tr><td><code>disabled</code></td><td>Form elements, <code>&lt;button&gt;</code></td><td>Boolean attribute — makes the element non-interactive and greyed out. Disabled form fields are NOT submitted with the form.</td></tr>
+              <tr><td><code>readonly</code></td><td><code>&lt;input&gt;, &lt;textarea&gt;</code></td><td>The user can see and copy the value but cannot edit it. Unlike <code>disabled</code>, read-only fields ARE submitted with the form.</td></tr>
+              <tr><td><code>for</code></td><td><code>&lt;label&gt;</code></td><td>Links a label to a form control. The value must match the <code>id</code> of the input. Clicking the label focuses the input. Critical for accessibility.</td></tr>
+              <tr><td><code>action</code></td><td><code>&lt;form&gt;</code></td><td>The URL where form data is sent on submit. If omitted, data is sent to the current page URL.</td></tr>
+              <tr><td><code>method</code></td><td><code>&lt;form&gt;</code></td><td>"get" → data appended to URL as query string (visible, for searches). "post" → data sent in request body (hidden, for sensitive data like passwords).</td></tr>
+              <tr><td><code>target</code></td><td><code>&lt;a&gt;, &lt;form&gt;</code></td><td>Where to open the linked document. "_blank" = new tab. "_self" = same tab (default). "_parent" / "_top" = used inside iframes.</td></tr>
+              <tr><td><code>rel</code></td><td><code>&lt;a&gt;, &lt;link&gt;</code></td><td>Relationship between current and linked page. "noopener noreferrer" = security for target="_blank". "stylesheet" = CSS file. "icon" = favicon.</td></tr>
+              <tr><td><code>lang</code></td><td><code>&lt;html&gt;</code>, any element</td><td>Declares the language of the content. "en" = English, "fr" = French, "sw" = Swahili. Used by screen readers, translation tools, and spell checkers.</td></tr>
+              <tr><td><code>charset</code></td><td><code>&lt;meta&gt;</code></td><td>Character encoding standard. Always use "UTF-8" — it supports every language and symbol.</td></tr>
+              <tr><td><code>content</code></td><td><code>&lt;meta&gt;</code></td><td>The value of a meta tag. Paired with <code>name</code> or <code>http-equiv</code>. Example: <code>&lt;meta name="description" content="..."&gt;</code>.</td></tr>
+              <tr><td><code>style</code></td><td>Any element</td><td>Inline CSS applied directly to one element. Overrides external and embedded CSS. Use sparingly — prefer CSS classes for reusability.</td></tr>
+              <tr><td><code>title</code></td><td>Any element</td><td>Advisory tooltip text shown on hover. On <code>&lt;abbr&gt;</code> it shows the full form. On <code>&lt;iframe&gt;</code> it describes the embedded content for screen readers.</td></tr>
+              <tr><td><code>data-*</code></td><td>Any element</td><td>Custom data attributes. Store extra information on elements for JavaScript to read. Example: <code>data-user-id="42"</code>. Access with <code>element.dataset.userId</code> in JS.</td></tr>
+              <tr><td><code>aria-*</code></td><td>Any element</td><td>Accessible Rich Internet Applications attributes. Add accessibility context when HTML alone isn't enough. Examples: <code>aria-label</code>, <code>aria-expanded</code>, <code>aria-required</code>, <code>aria-hidden</code>.</td></tr>
+              <tr><td><code>role</code></td><td>Any element</td><td>ARIA role — tells assistive technologies the purpose of an element. Use when an element's semantic meaning doesn't match its visual role. Example: <code>role="alert"</code>, <code>role="button"</code>, <code>role="dialog"</code>.</td></tr>
+              <tr><td><code>tabindex</code></td><td>Any element</td><td>Controls keyboard tab order. "0" = naturally focusable. "-1" = focusable by JS only (not by Tab key). Positive numbers = explicit order (avoid — use DOM order instead).</td></tr>
+              <tr><td><code>loading</code></td><td><code>&lt;img&gt;, &lt;iframe&gt;</code></td><td>"lazy" = only download when near the viewport (saves bandwidth). "eager" = download immediately. Use lazy for below-the-fold images.</td></tr>
+              <tr><td><code>defer</code></td><td><code>&lt;script&gt;</code></td><td>Download the script in the background, execute AFTER HTML is fully parsed. Prevents the script from blocking page rendering. Best practice for scripts in <code>&lt;head&gt;</code>.</td></tr>
+              <tr><td><code>async</code></td><td><code>&lt;script&gt;</code></td><td>Download the script in the background, execute IMMEDIATELY when ready (before HTML finishes parsing). Use for independent scripts (analytics, ads) that don't depend on the DOM.</td></tr>
+              <tr><td><code>colspan</code> / <code>rowspan</code></td><td><code>&lt;td&gt;, &lt;th&gt;</code></td><td>Makes a table cell span multiple columns (<code>colspan</code>) or rows (<code>rowspan</code>). Example: <code>colspan="2"</code> merges two columns into one cell.</td></tr>
+              <tr><td><code>download</code></td><td><code>&lt;a&gt;</code></td><td>When present, clicking the link downloads the file instead of opening it. The attribute value becomes the suggested filename.</td></tr>
+              <tr><td><code>autocomplete</code></td><td><code>&lt;input&gt;, &lt;form&gt;</code></td><td>Controls browser autofill. "on" enables autofill (default), "off" disables it. Specific values like "name", "email", "tel" help browsers fill the right data.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+
+        <!-- ── SECTION 4: HTML CONCEPTS GLOSSARY ─────────────────── -->
+        <section>
+          <h2>Core Concepts &amp; Terminology</h2>
+
+          <dl style="display:grid; gap:1rem; margin-top:1rem;">
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">Element</dt>
+              <dd>A complete HTML structure: opening tag + content + closing tag. Example: <code>&lt;p&gt;Hello&lt;/p&gt;</code> is a paragraph ELEMENT. The tags define the element; the text is its content.</dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">Tag</dt>
+              <dd>The HTML keyword surrounded by angle brackets. <code>&lt;p&gt;</code> is an opening tag; <code>&lt;/p&gt;</code> is a closing tag (note the forward slash). Some elements are "void" and have no closing tag: <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;input&gt;</code>.</dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">Attribute</dt>
+              <dd>Extra information provided inside the opening tag. Format: <code>name="value"</code>. Example: in <code>&lt;img src="photo.jpg" alt="A sunset"&gt;</code>, <code>src</code> and <code>alt</code> are attributes.</dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">Void Element / Self-closing Element</dt>
+              <dd>Elements that have NO content and NO closing tag. They cannot have children. Examples: <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;source&gt;</code>. In HTML5, the trailing slash (<code>&lt;br /&gt;</code>) is optional.</dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">Semantic HTML</dt>
+              <dd>Using HTML elements for their MEANING, not just their appearance. <code>&lt;nav&gt;</code> means "navigation", <code>&lt;article&gt;</code> means "self-contained content". Semantic HTML improves SEO, accessibility, and code readability. Non-semantic: <code>&lt;div&gt;</code>, <code>&lt;span&gt;</code> — use as last resort.</dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">Block-level Element</dt>
+              <dd>Starts on a new line, takes up the full available width. Can contain other block elements and inline elements. Examples: <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;table&gt;</code>.</dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">Inline Element</dt>
+              <dd>Flows with text, only as wide as its content. Does NOT start on a new line. Examples: <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;label&gt;</code>.</dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">DOM (Document Object Model)</dt>
+              <dd>A live tree structure of the HTML document in browser memory. JavaScript uses the DOM to read and modify elements dynamically without reloading the page. Example: <code>document.getElementById('title').textContent = 'New Title';</code></dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">Nesting</dt>
+              <dd>Placing elements inside other elements. The inner element is called a CHILD; the outer is the PARENT. Rules: always close inner tags before outer tags. Correct: <code>&lt;p&gt;&lt;strong&gt;bold&lt;/strong&gt;&lt;/p&gt;</code>. Wrong: <code>&lt;p&gt;&lt;strong&gt;bold&lt;/p&gt;&lt;/strong&gt;</code>.</dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">HTML Entity</dt>
+              <dd>Special codes for characters that HTML reserves or can't be typed. Always start with <code>&amp;</code> and end with <code>;</code>. Common ones: <code>&amp;amp;</code> = &amp;, <code>&amp;lt;</code> = &lt;, <code>&amp;gt;</code> = &gt;, <code>&amp;copy;</code> = ©, <code>&amp;nbsp;</code> = non-breaking space, <code>&amp;mdash;</code> = —.</dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">Boolean Attribute</dt>
+              <dd>An attribute whose presence means "true" — no value needed. Examples: <code>required</code>, <code>disabled</code>, <code>checked</code>, <code>readonly</code>, <code>open</code>, <code>multiple</code>, <code>autoplay</code>, <code>loop</code>, <code>muted</code>, <code>defer</code>, <code>async</code>. <code>&lt;input required&gt;</code> and <code>&lt;input required="required"&gt;</code> are identical.</dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">SEO (Search Engine Optimisation)</dt>
+              <dd>Techniques to make your page rank higher in Google results. HTML contributes via: correct <code>&lt;title&gt;</code>, <code>&lt;meta name="description"&gt;</code>, proper heading hierarchy, <code>alt</code> text on images, semantic elements, fast loading speed, and mobile-friendliness.</dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">Accessibility (a11y)</dt>
+              <dd>Building web pages usable by everyone — including people who use screen readers, keyboard navigation, or have visual/motor impairments. Key practices: semantic elements, <code>alt</code> text, form labels, keyboard-focusable elements, sufficient colour contrast, logical heading order.</dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">Responsive Design</dt>
+              <dd>Pages that adapt their layout to different screen sizes (phone, tablet, desktop). Achieved with: the viewport meta tag, CSS media queries (<code>@media (max-width: 768px) { }</code>), flexible units (%, vw, rem), and CSS Flexbox/Grid.</dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">Relative vs Absolute Path</dt>
+              <dd>Relative paths are relative to the current file's location: <code>"styles.css"</code> (same folder), <code>"css/main.css"</code> (subfolder), <code>"../styles.css"</code> (one folder up). Absolute paths start from the root: <code>"/assets/logo.png"</code> or a full URL <code>"https://example.com/logo.png"</code>.</dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">Quirks Mode</dt>
+              <dd>A backward-compatibility mode browsers enter when there's no <code>&lt;!DOCTYPE html&gt;</code>. Layouts render inconsistently across browsers. Always include the DOCTYPE to force "standards mode".</dd>
+            </div>
+
+            <div style="background:#f4f8fc; padding:14px 18px; border-radius:6px; border-left:3px solid #00BFFF;">
+              <dt style="font-weight:700; color:#0B1C2D; margin-bottom:4px;">ARIA (Accessible Rich Internet Applications)</dt>
+              <dd>A set of attributes that add accessibility context when HTML alone is insufficient. Key attributes: <code>aria-label</code> (name), <code>aria-hidden="true"</code> (hide from screen readers), <code>aria-expanded</code> (open/closed state), <code>aria-required</code>, <code>role</code>. Rule: use native HTML first; reach for ARIA only when needed.</dd>
+            </div>
+
+          </dl>
+        </section>
+
+
+        <!-- ── SECTION 5: COMMON MISTAKES ────────────────────────── -->
+        <section>
+          <h2>Common Beginner Mistakes</h2>
+
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">❌ Wrong</th>
+                <th scope="col">✅ Correct</th>
+                <th scope="col">Why It Matters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>&lt;h1&gt;Title&lt;/h1&gt; &lt;h1&gt;Subtitle&lt;/h1&gt;</code></td>
+                <td><code>&lt;h1&gt;Title&lt;/h1&gt; &lt;h2&gt;Subtitle&lt;/h2&gt;</code></td>
+                <td>Only one <code>h1</code> per page. Screen readers and Google use heading hierarchy as an outline.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;img src="logo.png"&gt;</code></td>
+                <td><code>&lt;img src="logo.png" alt="ANICADE Tech logo"&gt;</code></td>
+                <td>Missing <code>alt</code> text breaks accessibility and SEO. Screen readers read alt text aloud.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;input id="email"&gt;</code> (no label)</td>
+                <td><code>&lt;label for="email"&gt;Email&lt;/label&gt; &lt;input id="email"&gt;</code></td>
+                <td>Every input must have a linked label. Without it, screen reader users don't know what to type.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;div onclick="..."&gt;Click me&lt;/div&gt;</code></td>
+                <td><code>&lt;button type="button"&gt;Click me&lt;/button&gt;</code></td>
+                <td>Divs are not keyboard-accessible. Buttons are focusable, clickable by Enter/Space, and announced correctly to screen readers.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;a href="#" target="_blank"&gt;</code></td>
+                <td><code>&lt;a href="https://..." target="_blank" rel="noopener noreferrer"&gt;</code></td>
+                <td>Missing <code>rel</code> is a security risk. The opened tab can access your page via <code>window.opener</code>.</td>
+              </tr>
+              <tr>
+                <td><code>&lt;p&gt; &lt;br&gt;&lt;br&gt; &lt;/p&gt;</code> (for spacing)</td>
+                <td><code>margin-top: 2rem;</code> in CSS</td>
+                <td><code>&lt;br&gt;</code> is for line breaks with MEANING (addresses, poetry). Use CSS for visual spacing.</td>
+              </tr>
+              <tr>
+                <td>Using <code>&lt;table&gt;</code> for page layout</td>
+                <td>Use CSS Flexbox or Grid for layouts</td>
+                <td>Tables are for tabular DATA. Using them for layout causes accessibility issues and is very hard to make responsive.</td>
+              </tr>
+              <tr>
+                <td>Skipping heading levels: <code>&lt;h1&gt;</code> → <code>&lt;h3&gt;</code></td>
+                <td><code>&lt;h1&gt;</code> → <code>&lt;h2&gt;</code> → <code>&lt;h3&gt;</code></td>
+                <td>Heading levels create a document outline. Skipping breaks accessibility tools and confuses the page structure.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+
+        <!-- ── SECTION 6: QUICK REFERENCE ────────────────────────── -->
+        <section id="contact">
+          <h2>Quick Reference Card</h2>
+          <p>Copy-paste starter snippets for the elements you'll use most.</p>
+
+          <h3>Complete Page Structure</h3>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="description" content="Your page description"&gt;
+  &lt;title&gt;Page Title&lt;/title&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;header&gt;
+    &lt;nav&gt;...&lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Section Heading&lt;/h2&gt;
+      &lt;p&gt;Content here.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 Your Name&lt;/p&gt;
+  &lt;/footer&gt;
+
+  &lt;script src="script.js" defer&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+          <h3>Link Types</h3>
+          <pre><code>&lt;!-- External site (new tab) --&gt;
+&lt;a href="https://example.com" target="_blank" rel="noopener noreferrer"&gt;Visit Site&lt;/a&gt;
+
+&lt;!-- Same site, different page --&gt;
+&lt;a href="about.html"&gt;About&lt;/a&gt;
+
+&lt;!-- Jump to section on same page --&gt;
+&lt;a href="#contact"&gt;Contact&lt;/a&gt;
+
+&lt;!-- Email --&gt;
+&lt;a href="mailto:hello@example.com"&gt;Email Us&lt;/a&gt;
+
+&lt;!-- Phone --&gt;
+&lt;a href="tel:+260971000000"&gt;Call Us&lt;/a&gt;
+
+&lt;!-- Download file --&gt;
+&lt;a href="file.pdf" download="my-file.pdf"&gt;Download PDF&lt;/a&gt;</code></pre>
+
+          <h3>Image</h3>
+          <pre><code>&lt;img
+  src="photo.jpg"
+  alt="Descriptive text about the image"
+  width="800"
+  height="400"
+  loading="lazy"
+&gt;</code></pre>
+
+          <h3>Form with Common Inputs</h3>
+          <pre><code>&lt;form action="/submit" method="post"&gt;
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input type="text" id="name" name="name" required&gt;
+
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required&gt;
+
+  &lt;label for="message"&gt;Message&lt;/label&gt;
+  &lt;textarea id="message" name="message" rows="5"&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+        </section>
+
+      </div><!-- end .container -->
+    </main>
+
+
+    <!-- ════════════════════════════════════════════════
+         FOOTER — Bottom of the page
+         ════════════════════════════════════════════════
+         <footer> holds: copyright, secondary links, credits.
+         role="contentinfo" is the ARIA landmark for the footer. -->
+    <footer role="contentinfo">
+      <div class="container">
+        <p>
+          &copy; <time datetime="2026">2026</time> ANICADE Tech &mdash; Zambia.
+          <!-- &mdash; = em-dash (—) HTML entity -->
+          Built for learners everywhere.
+          <a href="https://anicadetech.xyz" target="_blank" rel="noopener">anicadetech.xyz</a>
+        </p>
+      </div>
+    </footer>
+
+
+    <!-- ════════════════════════════════════════════════
+         JAVASCRIPT LINK — ALWAYS AT THE END OF <body>
+         ════════════════════════════════════════════════
+         Placing <script> here means all HTML above is already
+         parsed before JS runs. Your JS can safely find elements
+         like document.getElementById('...') without errors.
+
+         Alternative: put script in <head> with defer attribute:
+         <script src="script.js" defer></script>
+         defer = download in background, run after HTML is parsed. -->
+    <script src="script.js"></script>
+
+    <!-- INLINE SCRIPT (for quick demonstrations) -->
+    <script>
+      // JavaScript comment uses // for single line or /* */ for multi-line.
+
+      // document.querySelectorAll selects ALL matching elements
+      const tableRows = document.querySelectorAll('tbody tr');
+
+      // forEach loops through each row
+      tableRows.forEach(function(row) {
+        // addEventListener attaches a function to an event
+        row.addEventListener('mouseenter', function() {
+          this.style.background = '#e8f4fd'; // Highlight on hover
+        });
+        row.addEventListener('mouseleave', function() {
+          this.style.background = ''; // Remove highlight when mouse leaves
+        });
+      });
+
+      // Log a message to the browser DevTools console (press F12 to open)
+      console.log('Beginner HTML Template loaded! Open DevTools to inspect elements.');
+    </script>
+
+  </body>
+  <!-- Everything visible must be before this closing </body> tag -->
+
+</html>
+<!-- This is the last line. Nothing goes after </html>. -->
